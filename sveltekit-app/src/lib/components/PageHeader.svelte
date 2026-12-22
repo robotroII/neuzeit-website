@@ -1,10 +1,10 @@
 <header 
   bind:this={header} 
   class="page-header w-full py-4 xl:py-0 fixed top-0 left-0 right-0 z-50 transition-transform duration-300 ease-smooth motion-reduce:transition-none {className}"
-  class:translate-y-0={scroll.visible}
-  class:-translate-y-full={!scroll.visible}
+  class:translate-y-0={headerVisible}
+  class:-translate-y-full={!headerVisible}
 >
-  <div class="page-header--background absolute top-0 right-0 w-full h-full backdrop-blur-md bg-page-background/80"></div>
+  <div class="page-header--background absolute top-0 right-0 w-full h-full backdrop-blur-md bg-page-background/80 transparency-reduce:backdrop-blur-none transparency-reduce:bg-page-background"></div>
   <div class="container-fluid-xl flex items-center relative z-10">
     <div class="grow-0 shrink-0 ms-8 sm:ms-10">
       <a href={`/${locale}`} aria-label="Home">
@@ -26,6 +26,7 @@
           transition-[clip-path] ease-smooth duration-300 motion-reduce:transition-none
           bg-page-background/80 xl:bg-transparent
           backdrop-blur-md xl:backdrop-blur-none
+          max-xl:transparency-reduce:bg-page-background max-xl:transparency-reduce:backdrop-blur-none
         "
         >
         <div class="w-screen sm:w-auto min-w-[20rem] xl:min-w-auto h-screen xl:h-auto
@@ -48,6 +49,7 @@
                 xl:absolute xl:left-0 xl:w-full xl:top-full
                 transition-[clip-path] ease-smooth duration-300 motion-reduce:transition-none
                 xl:backdrop-blur-md xl:bg-page-background/80
+                xl:transparency-reduce:bg-page-background xl:transparency-reduce:backdrop-blur-none
                 box-shadow-xl
                 "
               >
@@ -86,9 +88,9 @@
       <button
         data-collapse-toggle="navbar-default"
         type="button"
-        class="inline-flex items-center p-0 w-10 h-10 justify-center text-sm text-gray-500 xl:hidden hover:bg-gray-100 focus:outline-none dark:text-gray-400 dark:hover:bg-gray-700"
+        class="relative before:absolute before:-inset-1 inline-flex items-center p-0 w-10 h-10 justify-center text-sm text-body-text xl:hidden transition-transform duration-200 ease-out active:scale-90 active:opacity-100 active:duration-75"
         aria-controls="navbar-default"
-        aria-expanded="false"
+        aria-expanded={expanded}
         onclick={() => {expanded = !expanded; }}
         >
         <span class="sr-only">Open main menu</span>
@@ -129,6 +131,8 @@ before:content-[''] before:absolute before:top-0 before:left-[100%] before:w-ful
 
   // Initialize scroll direction tracking
   const scroll = useScrollDirection({ threshold: 10 });
+  // Keep the close button reachable while the mobile menu is open
+  const headerVisible = $derived(scroll.visible || expanded);
 
   const mainNavItems = $derived({
     ...page?.data?.nav?.main,

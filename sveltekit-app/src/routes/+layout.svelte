@@ -39,13 +39,16 @@
 
 	// Scroll to top after out-transition completes but before in-transition starts
 	// Only for actual navigation (not reloads)
+	let scrollTimer: ReturnType<typeof setTimeout> | undefined;
 	afterNavigate(async (navigation) => {
+		// A newer navigation (e.g. Back) cancels a scroll that is still pending
+		clearTimeout(scrollTimer);
 		// Only scroll to top if it's a navigation (not a reload)
 		if (navigation.type === 'link' || navigation.type === 'goto') {
 			// Wait for the DOM to update
 			await tick();
 			// Scroll happens during the delay period (between out and in transition)
-			setTimeout(() => {
+			scrollTimer = setTimeout(() => {
 				window.scrollTo({ top: 0, behavior: 'instant' });
 			}, duration + 50); // Scroll during the delay period
 		}

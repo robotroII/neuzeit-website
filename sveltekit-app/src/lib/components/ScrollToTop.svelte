@@ -32,7 +32,7 @@
 {#if visible}
 	<button
 		onclick={scrollToTop}
-		class="scroll-to-top fixed bottom-8 right-8 z-50 p-4 rounded-tr-3xl rounded-bl-3xl shadow-lg transition-transform duration-200 ease-out hover:scale-110 active:scale-95 active:opacity-100 active:duration-75"
+		class="scroll-to-top fixed bottom-8 right-8 z-50 p-4 rounded-tr-3xl rounded-bl-3xl border border-body-text/15 bg-page-background/80 text-body-text backdrop-blur-md transparency-reduce:bg-page-background transparency-reduce:backdrop-blur-none shadow-lg transition-transform duration-200 ease-out hover:scale-110 active:scale-95 active:opacity-100 active:duration-75"
 		aria-label="Scroll to top"
 	>
 		<svg
@@ -41,7 +41,7 @@
 			height="24"
 			viewBox="0 0 24 24"
 			fill="none"
-			stroke="url(#primary-gradient-def)"
+			stroke="currentColor"
 			stroke-width="2"
 			stroke-linecap="round"
 			stroke-linejoin="round"
@@ -52,12 +52,6 @@
 {/if}
 
 <style lang="postcss">
-	.scroll-to-top {
-        background-color: oklch(100% 0 0 / 0.15);
-        backdrop-filter: blur(10px);
-		border: 0.0625rem solid oklch(100% 0 0 / 0.15);
-	}
-
 	.scroll-to-top svg {
 		display: block;
 	}

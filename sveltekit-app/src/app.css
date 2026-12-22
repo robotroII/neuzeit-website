@@ -3,7 +3,9 @@
 @plugin '@tailwindcss/typography';
 
 @custom-variant light (&:where([data-tw-theme=light], [data-tw-theme=light] *), &:where(.tw-light-mode, .tw-light-mode *));
-@custom-variant dark (&:where([data-tw-theme=""=dark], [data-tw-theme=dark] *), &:where(.tw-dark-mode, .tw-dark-mode *));
+@custom-variant dark (&:where([data-tw-theme=dark], [data-tw-theme=dark] *), &:where(.tw-dark-mode, .tw-dark-mode *));
+
+@custom-variant transparency-reduce (@media (prefers-reduced-transparency: reduce));
 
 @source inline('{sm:,md:,lg:,xl:,2xl:,}block');
 @source inline('{sm:,md:,lg:,xl:,2xl:,}rounded-{tl,tr,bl,br,}-{sm,md,lg,xl,}');
@@ -32,7 +34,7 @@
 
 
 @theme {
-  --font-sora: "Sora", "sans-serif";
+  --font-sora: "Sora", sans-serif;
   --ease-smooth: cubic-bezier(0.32, 0.72, 0, 1);
   --breakpoint-3xl: 120rem;
   --container-8xl: 85rem;
@@ -49,22 +51,22 @@
   --color-limed-spruce: oklch(35.6% 0.016 225);
   --color-alto: oklch(88.4% 0 0);
 
+  --color-mist: #F7F7F7;
   --color-grey: #333333;
   --color-grey-dark: #0C0C0C;
 
-  --text-xs: 10px;
-  --text-sm: 14px;
-  --text-base: 16px;
-  --text-lg: 18px;
-  --text-xl: 20px;
-  --text-2xl: 24px;
-  --text-3xl: 32px;
-  --text-4xl: 36px;
-  --text-5xl: 48px;
-  --text-6xl: 64px;
-  --text-7xl: 80px;
-  --text-8xl: 96px;
-  --tw-leading: 1.25;
+  --text-xs: 0.625rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 4rem;
+  --text-7xl: 5rem;
+  --text-8xl: 6rem;
 
   --font-weight-bold: 600;
 }
@@ -538,7 +540,9 @@
 @variant xl {
   :focus-visible {
     outline: none;
-    position: relative;
+    &:not(.fixed) {
+      position: relative;
+    }
     &::after {
       content: "";
       position: absolute;

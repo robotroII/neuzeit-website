@@ -1,12 +1,12 @@
 <footer class="page-footer mt-auto tw-light-mode relative overflow-hidden {className}">
   <div class="page-footer__background lg:hidden absolute top-0 w-full">
     <svg class="w-full" viewBox="0, 0, 393, 852">
-      <path d="M0,0 L63,0 C245.254,0 393,147.746 393,330 L393,852 L0,852 L0,0 z" fill="#F7F7F7" />
+      <path d="M0,0 L63,0 C245.254,0 393,147.746 393,330 L393,852 L0,852 L0,0 z" class="fill-mist" />
     </svg>
   </div>
-  <div class="page-footer__background hidden lg:block absolute top-0 w-full before:content-[''] before:absolute before:top-0 before:right-[100%] before:w-full before:h-full before:bg-gradient-to-b before:from-[#F7F7F7] before:to-[#F7F7F7]">
+  <div class="page-footer__background hidden lg:block absolute top-0 w-full before:content-[''] before:absolute before:top-0 before:right-[100%] before:w-full before:h-full before:bg-mist">
     <svg class="w-full" x="0" y="0" viewBox="0, 0, 1920, 590">
-      <path d="M0,0 L1330,0 C1655.85,0 1920,264.152 1920,590 L1920,590 L0,590 L0,0 z" fill="#F7F7F7" />
+      <path d="M0,0 L1330,0 C1655.85,0 1920,264.152 1920,590 L1920,590 L0,590 L0,0 z" class="fill-mist" />
     </svg>
   </div>
   <div class="page-footer__foreground relative bottom-0 w-full h-full">
@@ -110,7 +110,7 @@
       top: calc(100% - 1px);
       width: 100%;
       height: 100%;
-      background: linear-gradient(to bottom, #F7F7F7, #F7F7F7);
+      background: var(--color-mist);
     }
   }
 </style>

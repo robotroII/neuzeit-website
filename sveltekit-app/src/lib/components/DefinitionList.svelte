@@ -15,7 +15,7 @@ const { children } = $props();
       }
     }
     :global(.accordion-toggle path) {
-        fill: #F7F7F7 !important;
+        fill: var(--color-mist) !important;
     }
   }
 </style>
