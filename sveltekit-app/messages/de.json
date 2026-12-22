@@ -10,5 +10,10 @@
 	"smHeadline": "Folgen Sie uns",
 	"legalLinksHeadline": "LEGALES",
 "getInTouch": "Kontaktieren Sie uns",
-  "cookieSettings": "Cookie-Einstellungen"
+  "cookieSettings": "Cookie-Einstellungen",
+	"notFoundHeadline": "Seite nicht gefunden",
+	"notFoundText": "Diese Seite gibt es nicht oder nicht mehr.",
+	"errorHeadline": "Es ist ein Fehler aufgetreten",
+	"errorText": "Bitte versuchen Sie es später noch einmal.",
+	"backToHome": "Zur Startseite"
 }

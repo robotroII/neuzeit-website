@@ -18,6 +18,7 @@
 
   import { browser } from '$app/environment'
 	import { locales, getLocale, localizeHref } from '$lib/paraglide/runtime';
+	import * as m from '$lib/paraglide/messages.js';
 
   const widgetUrl = '/widget/nz-consent.iife.js'
 
@@ -76,7 +77,7 @@
 
 <svelte:head>
   <title>
-    {pageData?.title}
+    {page.error ? (page.status === 404 ? m.notFoundHeadline() : m.errorHeadline()) : pageData?.title}
   </title>
   <meta property="description" content="{pageData?.description}" />
   {#if browser}

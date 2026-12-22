@@ -1,3 +1,4 @@
+import { error } from '@sveltejs/kit';
 import { pageQuery } from '$lib/sanity/queries';
 import type { PageServerLoad, EntryGenerator } from './$types';
 import { locales, baseLocale } from '$lib/paraglide/runtime';
@@ -9,6 +10,10 @@ export const load: PageServerLoad = async (event) => {
 
 	const language = getLocaleFromPath(url.pathname, Array.from(locales), baseLocale);
 	const page = await loadQuery(pageQuery, { ...params, language });
+
+	if (!page.data) {
+		error(404, 'Not found');
+	}
 
   return {
 		page,

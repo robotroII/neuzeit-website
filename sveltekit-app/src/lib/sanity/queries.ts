@@ -38,7 +38,7 @@ const textBlock = groq`
 const gridTeaser = groq`
   ...,
   "slug": @.internalLink->slug.current,
-  "href": @.internalLink->_type + "/" + @.internalLink->slug.current,
+  "href": @.internalLink->_type + "s/" + @.internalLink->slug.current,
   @.internalLink->_type == 'page' => {
     "href": @.internalLink->slug.current,
   },
@@ -67,7 +67,7 @@ const gridTeaser = groq`
       ...,
       items[]{
         ...,
-        "href": @.internalLink->_type + "/" + @.internalLink->slug.current,
+        "href": @.internalLink->_type + "s/" + @.internalLink->slug.current,
         @.internalLink->_type == 'page' => {
           "href": @.internalLink->slug.current,
         }

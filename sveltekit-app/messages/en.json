@@ -10,5 +10,10 @@
 	"smHeadline": "Follow us",
 	"legalLinksHeadline": "LEGAL",
 	"getInTouch": "Get in touch",
-  "cookieSettings": "Cookie Settings"
+  "cookieSettings": "Cookie Settings",
+	"notFoundHeadline": "Page not found",
+	"notFoundText": "This page does not exist or is no longer available.",
+	"errorHeadline": "Something went wrong",
+	"errorText": "Please try again later.",
+	"backToHome": "Back to home"
 }
