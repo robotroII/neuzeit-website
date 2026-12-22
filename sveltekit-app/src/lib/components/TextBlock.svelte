@@ -2,12 +2,12 @@
   {#if headline || subheadline}
     <div class="text-block-head mb-8">
       {#if headline}
-        <h2 class="text-block-headline gradient-primary text-lg uppercase mb-8 lg:mb-4 xl:mb-6">{headline}</h2>
+        <h2 class="text-block-headline gradient-primary text-lg uppercase tracking-[0.04em] mb-8 lg:mb-4 xl:mb-6">{headline}</h2>
       {/if}
       {#if subheadline}
         <svelte:element
           this={tag}
-          class="text-block-subheadline text-4xl leading-[1.333] 2xl:5xl 2xl:leading-[1.25] mb-8"
+          class="text-block-subheadline text-4xl tracking-[-0.015em] leading-[1.333] 2xl:text-5xl 2xl:leading-[1.25] mb-8"
         >{subheadline}</svelte:element>
       {/if}
     </div>

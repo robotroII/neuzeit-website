@@ -33,11 +33,12 @@
 
 @theme {
   --font-sora: "Sora", "sans-serif";
+  --ease-smooth: cubic-bezier(0.32, 0.72, 0, 1);
   --breakpoint-3xl: 120rem;
   --container-8xl: 85rem;
   --container-10xl: var(--breakpoint-3xl);
 
-  --color-dim: oklch(64.4% 0 0);
+  --color-dim: oklch(52% 0 0);
   --gradient-primary: linear-gradient(90deg, oklch(100% 0 0) 0%, oklch(100% 0 0) 100%);
 
   --color-body-text: oklch(0% 0 0);
@@ -151,6 +152,16 @@
     
     &:is([disabled]) {
       cursor: not-allowed;
+    }
+  }
+
+  /* Press feedback: instant on touch-down, eased on release */
+  .svelte-layout :is(a, button, summary) {
+    transition: opacity 200ms ease-out;
+
+    &:active {
+      opacity: 0.6;
+      transition-duration: 0s;
     }
   }
 
@@ -397,7 +408,7 @@
   h2 {
     @apply text-3xl mb-8;
     font-weight: normal;
-    letter-spacing: -.5px;
+    letter-spacing: -0.015em;
     line-height: 3rem;
     hyphens: manual;
     @variant lg {

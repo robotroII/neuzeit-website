@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { prefersReducedMotion } from 'svelte/motion';
 
 	let visible = $state(false);
 
@@ -23,7 +24,7 @@
 	function scrollToTop() {
 		window.scrollTo({
 			top: 0,
-			behavior: 'smooth'
+			behavior: prefersReducedMotion.current ? 'instant' : 'smooth'
 		});
 	}
 </script>
@@ -31,7 +32,7 @@
 {#if visible}
 	<button
 		onclick={scrollToTop}
-		class="scroll-to-top fixed bottom-8 right-8 z-50 p-4 rounded-tr-3xl rounded-bl-3xl shadow-lg transition-all duration-300 hover:scale-110"
+		class="scroll-to-top fixed bottom-8 right-8 z-50 p-4 rounded-tr-3xl rounded-bl-3xl shadow-lg transition-transform duration-200 ease-out hover:scale-110 active:scale-95 active:opacity-100 active:duration-75"
 		aria-label="Scroll to top"
 	>
 		<svg

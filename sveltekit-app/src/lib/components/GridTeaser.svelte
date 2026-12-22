@@ -17,7 +17,7 @@
     {reverse ? 'md:col-start-7 md:col-end-11' : 'md:col-start-1 md:col-end-5'}
     ">
     {#if text.headline}
-      <h2 class="grid-teaser__headline gradient-primary text-lg uppercase font-normal">{text.headline}</h2>
+      <h2 class="grid-teaser__headline gradient-primary text-lg uppercase tracking-[0.04em] font-normal">{text.headline}</h2>
     {/if}
   </div>
 
@@ -28,7 +28,7 @@
     {#if text.subheadline}
       <svelte:element
         this={tag}
-        class="grid-teaser__subheadline text-4xl xl:text-5xl leading-[1.333] md:leading-[1.25]"
+        class="grid-teaser__subheadline text-4xl xl:text-5xl tracking-[-0.015em] leading-[1.333] md:leading-[1.25]"
       >{text.subheadline}</svelte:element>
     {/if}
   </div>

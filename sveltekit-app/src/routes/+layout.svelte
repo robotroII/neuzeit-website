@@ -14,7 +14,8 @@
   import { tick } from 'svelte';
 
   import { fade, fly } from 'svelte/transition';
-  import { cubicIn, cubicOut } from 'svelte/easing';
+  import { cubicOut } from 'svelte/easing';
+  import { prefersReducedMotion } from 'svelte/motion';
 
   import { browser } from '$app/environment'
 	import { locales, getLocale, localizeHref } from '$lib/paraglide/runtime';
@@ -25,12 +26,12 @@
 	const pageData = $derived(page.data.page?.data);
   const theme = $derived(pageData && pageData.theme);
 
-	const duration = 300;
+	const duration = 180;
 	const delay = duration + 100;
-	const y = 10;
+	const y = $derived(prefersReducedMotion.current ? 0 : 10);
 
-	const transitionIn = { easing: cubicOut, y, duration, delay };
-	const transitionOut = { easing: cubicIn, y: -y, duration };
+	const transitionIn = $derived({ easing: cubicOut, y, duration, delay });
+	const transitionOut = $derived({ easing: cubicOut, y: -y, duration });
 
 	const { children } = $props();
 

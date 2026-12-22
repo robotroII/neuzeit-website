@@ -1,6 +1,6 @@
 <header 
   bind:this={header} 
-  class="page-header w-full py-4 xl:py-0 fixed top-0 left-0 right-0 z-50 transition-transform duration-300 ease-in-out {className}"
+  class="page-header w-full py-4 xl:py-0 fixed top-0 left-0 right-0 z-50 transition-transform duration-300 ease-smooth motion-reduce:transition-none {className}"
   class:translate-y-0={scroll.visible}
   class:-translate-y-full={!scroll.visible}
 >
@@ -23,7 +23,7 @@
           absolute xl:static top-[100%] xl:top-auto right-0 xl:right-auto
           mt-4 xl:mt-0 pb-8 xl:pb-0
           {expanded ? '[clip-path:inset(0_0_0_0)]' : '[clip-path:inset(0_0_0_100%)]'} xl:[clip-path:none]
-          transition-all ease-in-out duration-240
+          transition-[clip-path] ease-smooth duration-300 motion-reduce:transition-none
           bg-page-background/80 xl:bg-transparent
           backdrop-blur-md xl:backdrop-blur-none
         "
@@ -46,7 +46,7 @@
                 cases-navigation-container
                 {selectedSlug.includes('cases') ? 'xl:[clip-path:inset(0_0_0_0)]' : 'xl:[clip-path:inset(0_0_100%_0)]'}
                 xl:absolute xl:left-0 xl:w-full xl:top-full
-                transition-all ease-in-out duration-200
+                transition-[clip-path] ease-smooth duration-300 motion-reduce:transition-none
                 xl:backdrop-blur-md xl:bg-page-background/80
                 box-shadow-xl
                 "

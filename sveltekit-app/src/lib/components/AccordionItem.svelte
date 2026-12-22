@@ -33,7 +33,7 @@
 					width="30"
 					height="17"
 					viewBox="0 0 30 17"
-					class="accordion-toggle transition-transform duration-300 ease-in-out"
+					class="accordion-toggle transition-transform duration-350 ease-smooth"
 					class:rotate-180={expanded}
 					style="transform-origin: center;"
 				>
@@ -108,8 +108,8 @@
     display: grid;
     grid-template-rows: 0fr;
     transition:
-      grid-template-rows 0.5s,
-      content-visibility 0.5s ease allow-discrete;
+      grid-template-rows 0.35s var(--ease-smooth),
+      content-visibility 0.35s allow-discrete;
 		overflow: hidden;
 	}
 	details[open]::details-content {

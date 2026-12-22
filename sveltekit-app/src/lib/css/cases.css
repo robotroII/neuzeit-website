@@ -451,3 +451,26 @@
     }
   }
 }
+
+/* Contrast: shift brand colours just enough for small text to reach 4.5:1 */
+.page--grohe {
+  .case-hero .svg-shape.text-primary {
+    color: color-mix(in oklab, var(--color-primary) 92%, black);
+  }
+  .section--dxp-section .text-block-headline {
+    --label: color-mix(in oklab, var(--color-primary) 92%, black);
+    --gradient-primary: linear-gradient(var(--label), var(--label));
+  }
+}
+.page--telekom,
+.page--lekkerland {
+  --label-strength: 95%;
+  .section--challenge-section .text-block-headline,
+  .section--result-section .text-block-headline {
+    --label: color-mix(in oklab, var(--color-primary) var(--label-strength), white);
+    --gradient-primary: linear-gradient(var(--label), var(--label));
+  }
+}
+.page--lekkerland {
+  --label-strength: 85%;
+}

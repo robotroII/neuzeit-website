@@ -250,6 +250,13 @@
       transform: translateY(0);
     }
     
+    @media (prefers-reduced-motion: reduce) {
+      .page-section__canvas > :global(*) {
+        transform: none;
+        transition: opacity 0.2s ease-out;
+      }
+    }
+
     /* Default: all direct children span full width unless they have their own grid-column class */
     /* :global(.page-section__canvas > *:not([class*="col-"])) {
       grid-column: 1 / -1;
